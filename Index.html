@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>untuk kamu 🤍 | my everything</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffb3c6 50%, #ff99b3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* floating hearts animation */
+        .heart-float {
+            position: fixed;
+            top: -10vh;
+            font-size: 1.5rem;
+            animation: floatHeart 8s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* card utama */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 60px 60px 40px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            text-align: center;
+            width: 100%;
+            transition: transform 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* avatar / foto area */
+        .avatar {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #ff99b3, #ff6680);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 15px 35px rgba(255, 102, 128, 0.3);
+            animation: pulseGlow 2s infinite;
+            overflow: hidden;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 15px 35px rgba(255, 102, 128, 0.3);
+            }
+            50% {
+                box-shadow: 0 15px 45px rgba(255, 102, 128, 0.6);
+            }
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* slideshow */
+        .slideshow-container {
+            margin: 25px 0;
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .slideshow-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+        }
+
+        .slideshow-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 15px 10px 10px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .slideshow-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffccd5;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            width: 24px;
+            border-radius: 10px;
+            background: #ff6680;
+        }
+
+        /* gallery grid untuk foto */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            background: #ffeef4;
+            border-radius: 25px;
+            padding: 15px 10px;
+            text-align: center;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            background: #ffd9e6;
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 8px;
+        }
+
+        .gallery-item span {
+            font-size: 12px;
+            color: #cc6688;
+            font-weight: 600;
+            display: block;
+        }
+
+        /* nickname */
+        .nickname {
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: #ff6680;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #cc3366;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #ff80a0;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #ffc0d0;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .message-box {
+            background: #fff0f5;
+            border-radius: 30px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+            border-left: 5px solid #ff6680;
+        }
+
+        .message-box p {
+            color: #664455;
+            line-height: 1.7;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .countdown {
+            background: linear-gradient(125deg, #ffccdd, #ffe6f0);
+            border-radius: 50px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .countdown-title {
+            font-size: 14px;
+            color: #cc6688;
+            margin-bottom: 12px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: white;
+            border-radius: 20px;
+            padding: 10px 20px;
+            min-width: 70px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+
+        .time-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ff3366;
+        }
+
+        .time-label {
+            font-size: 10px;
+            color: #ff99b3;
+            letter-spacing: 1px;
+        }
+
+        .music-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            background: #ff6680;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(255, 102, 128, 0.5);
+            transition: all 0.3s;
+            border: none;
+            color: white;
+            font-size: 26px;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: #ff3366;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .popup.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .popup-content {
+            background: white;
+            max-width: 320px;
+            width: 85%;
+            border-radius: 48px;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ff6680;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: white;
+            text-shadow: 0 0 4px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 550px) {
+            .card {
+                padding: 35px 25px;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            .time-number {
+                font-size: 24px;
+            }
+            .slideshow-img {
+                height: 200px;
+            }
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="container">
+    <div class="card">
+        
+        <!-- FOTO AVATAR -->
+        <div class="avatar">
+            <img id="avatar-img" src="https://placehold.co/400x400/ff99b3/white?text=Your+Photo" alt="foto pacar">
+        </div>
+        
+        <div class="nickname">♡ FOR YOU, MY LOVE ♡</div>
+        <h1>Sayangku ❤️</h1>
+        <div class="subtitle">every day with you is beautiful</div>
+
+        <!-- SLIDESHOW FOTO -->
+        <div class="slideshow-container">
+            <img class="slideshow-img" id="slideshow-img" src="https://placehold.co/800x400/ffccd5/white?text=Photo+1" alt="slideshow">
+            <div class="slideshow-caption" id="slideshow-caption">kenangan indah bersama kamu</div>
+        </div>
+        <div class="slideshow-dots" id="slideshow-dots"></div>
+
+        <div class="message-box">
+            <p>
+                🌸 <strong>untuk cintaku yang paling manis</strong> 🌸<br><br>
+                Kamu tahu nggak? Setiap hari bersamamu rasaku kayak nonton film romantis versi terbaik. 
+                Senyummu itu sumber kebahagiaan yang gak bisa diganti sama apapun.<br><br>
+                Makasih sudah mau repot-repot buka website kecil dari aku. 
+                I LOVE YOU lebih dari kata-kata bisa menjelaskan. 💕
+            </p>
+        </div>
+
+        <!-- GALERI FOTO (4 foto) -->
+        <div class="gallery" id="gallery">
+            <div class="gallery-item" data-message="senyum kamu bikin hari aku cerah ☀️">
+                <img src="https://placehold.co/200x200/ffb3c6/white?text=Smile" alt="foto 1">
+                <span>senyummu</span>
+            </div>
+            <div class="gallery-item" data-message="momen terindah sama kamu 📸">
+                <img src="https://placehold.co/200x200/ffc0d0/white?text=Moment" alt="foto 2">
+                <span>kenangan</span>
+            </div>
+            <div class="gallery-item" data-message="aku suka kamu apa adanya 💕">
+                <img src="https://placehold.co/200x200/ff99b3/white?text=Love" alt="foto 3">
+                <span>cintaku</span>
+            </div>
+            <div class="gallery-item" data-message="setiap hari sama kamu adalah anugerah 🎁">
+                <img src="https://placehold.co/200x200/ffd0e0/white?text=Us" alt="foto 4">
+                <span>bersamamu</span>
+            </div>
+        </div>
+
+        <div class="countdown">
+            <div class="countdown-title">💖 waktu kita bersama 💖</div>
+            <div class="timer" id="timer">
+                <div class="time-box"><div class="time-number" id="days">0</div><div class="time-label">Hari</div></div>
+                <div class="time-box"><div class="time-number" id="hours">0</div><div class="time-label">Jam</div></div>
+                <div class="time-box"><div class="time-number" id="minutes">0</div><div class="time-label">Menit</div></div>
+                <div class="time-box"><div class="time-number" id="seconds">0</div><div class="time-label">Detik</div></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px">
+            <i class="fas fa-envelope" style="font-size: 40px; color: #ff99b3; cursor: pointer;" id="openLetterBtn"></i>
+            <p style="font-size: 12px; margin-top: 8px;">klik surat untuk pesan rahasia ✉️</p>
+        </div>
+    </div>
+    <div class="footer">
+        made with <i class="fas fa-heart" style="color:#ff3366"></i> untuk orang tersayang
+    </div>
+</div>
+
+<button class="music-btn" id="musicBtn">
+    <i class="fas fa-play" id="musicIcon"></i>
+</button>
+
+<div class="popup" id="letterPopup">
+    <div class="popup-content">
+        <span class="close-popup" id="closePopup">&times;</span>
+        <i class="fas fa-envelope-open-text" style="font-size: 48px; color: #ff6680; margin-bottom: 20px;"></i>
+        <h3 style="color:#cc3366;">untuk kamu sayang</h3>
+        <p style="margin-top: 16px; line-height: 1.6; color: #664455;">
+            aku buat ini semua cuma buat kamu. <br>
+            senyum kamu adalah alasan terbaik untuk terus berusaha. <br><br>
+            i love you in every universe 🪐💖
+        </p>
+        <button id="closePopupBtn" style="margin-top: 20px; background: #ff6680; border: none; padding: 10px 25px; border-radius: 40px; color: white; font-weight: bold; cursor: pointer;">tutup</button>
+    </div>
+</div>
+
+<script>
+    // ========== KONFIGURASI FOTO ==========
+    // GANTI URL FOTO DI BAWAH INI DENGAN FOTO ASLI KAMU
+    
+    // Foto avatar (foto utama bulat)
+    const avatarUrl = "https://placehold.co/400x400/ff99b3/white?text=Your+Photo";
+    
+    // Data slideshow (foto, caption)
+    const slideshowData = [
+        { img: "https://placehold.co/800x400/ffccd5/white?text=Photo+1", caption: "pertama kali kita ketemu 💕" },
+        { img: "https://placehold.co/800x400/ffb3c6/white?text=Photo+2", caption: "jalan-jalan bareng 🚶‍♀️🚶" },
+        { img: "https://placehold.co/800x400/ffc0d0/white?text=Photo+3", caption: "momen spesial kita ✨" },
+        { img: "https://placehold.co/800x400/ffd0e0/white?text=Photo+4", caption: "aku dan kamu selamanya 🌹" }
+    ];
+    
+    // Data galeri (4 foto)
+    const galleryData = [
+        { img: "https://placehold.co/200x200/ffb3c6/white?text=Smile", msg: "senyum kamu bikin hari aku cerah ☀️", label: "senyummu" },
+        { img: "https://placehold.co/200x200/ffc0d0/white?text=Moment", msg: "momen terindah sama kamu 📸", label: "kenangan" },
+        { img: "https://placehold.co/200x200/ff99b3/white?text=Love", msg: "aku suka kamu apa adanya 💕", label: "cintaku" },
+        { img: "https://placehold.co/200x200/ffd0e0/white?text=Us", msg: "setiap hari sama kamu adalah anugerah 🎁", label: "bersamamu" }
+    ];
+    
+    // ========== TERAPKAN FOTO ==========
+    // Avatar
+    document.getElementById('avatar-img').src = avatarUrl;
+    
+    // Slideshow
+    let currentSlide = 0;
+    const slideshowImg = document.getElementById('slideshow-img');
+    const slideshowCaption = document.getElementById('slideshow-caption');
+    const dotsContainer = document.getElementById('slideshow-dots');
+    
+    function buildDots() {
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < slideshowData.length; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === currentSlide) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+    }
+    
+    function goToSlide(index) {
+        currentSlide = index;
+        slideshowImg.src = slideshowData[currentSlide].img;
+        slideshowCaption.innerText = slideshowData[currentSlide].caption;
+        document.querySelectorAll('.dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+        });
+    }
+    
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slideshowData.length;
+        goToSlide(currentSlide);
+    }
+    
+    buildDots();
+    goToSlide(0);
+    setInterval(nextSlide, 4000);
+    
+    // Galeri
+    const galleryContainer = document.getElementById('gallery');
+    galleryContainer.innerHTML = '';
+    galleryData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.setAttribute('data-message', item.msg);
+        div.innerHTML = `
+            <img src="${item.img}" alt="foto ${idx+1}">
+            <span>${item.label}</span>
+        `;
+        div.addEventListener('click', () => alert(`💌 ${item.msg} 💌`));
+        galleryContainer.appendChild(div);
+    });
+    
+    // ========== FLOATING HEARTS ==========
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-float');
+        heart.innerHTML = ['🌸','💖','🌸','💕','🌸','💘','🌸','💗','🌸'][Math.floor(Math.random() * 9)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+        heart.style.fontSize = 1.2 + Math.random() * 1.5 + 'rem';
+        heart.style.opacity = 0.5 + Math.random() * 0.3;
+        document.getElementById('hearts-container').appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 8000);
+    }
+    setInterval(createHeart, 700);
+    
+    // ========== COUNTDOWN ==========
+    // GANTI TANGGAL MULAI PACARAN DI SINI (tahun, bulan-1, tanggal)
+    const startDate = new Date(2025, 1, 14, 0, 0, 0);
+    function updateCountdown() {
+        const now = new Date();
+        const diff = now - startDate;
+        if (diff > 0) {
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (86400000)) / 3600000);
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    // ========== POPUP SURAT ==========
+    const popup = document.getElementById('letterPopup');
+    document.getElementById('openLetterBtn').addEventListener('click', () => popup.classList.add('active'));
+    const closePopup = () => popup.classList.remove('active');
+    document.getElementById('closePopup').addEventListener('click', closePopup);
+    document.getElementById('closePopupBtn').addEventListener('click', closePopup);
+    popup.addEventListener('click', (e) => { if(e.target === popup) closePopup(); });
+    
+    // ========== MUSIK ==========
+    let audio = null;
+    let isPlaying = false;
+    const musicBtn = document.getElementById('musicBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    musicBtn.addEventListener('click', () => {
+        if (!audio) {
+            audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3');
+            audio.loop = true;
+            audio.volume = 0.3;
+        }
+        if (isPlaying) {
+            audio.pause();
+            musicIcon.classList.remove('fa-pause');
+            musicIcon.classList.add('fa-play');
+        } else {
+            audio.play().catch(e => console.log('klik lagi untuk play'));
+            musicIcon.classList.remove('fa-play');
+            musicIcon.classList.add('fa-pause');
+        }
+        isPlaying = !isPlaying;
+    });
+</script>
+</body>
+  </html>
